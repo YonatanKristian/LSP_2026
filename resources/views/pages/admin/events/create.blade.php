@@ -128,7 +128,7 @@
                             @foreach($lokasis as $lokasi)
                                 <option value="{{ $lokasi->id }}"
                                     @selected(old('lokasi_id') == $lokasi->id)>
-                                    {{ $lokasi->nama }} ({{ $lokasi->kota }})
+                                    {{ $lokasi->nama_lokasi }} ({{ $lokasi->kota }})
                                 </option>
                             @endforeach
                         </select>

@@ -73,14 +73,16 @@
             $validated['user_id'] = auth()->id();
 
             $event = Event::create([
-                'judul' => $validated['judul'],
-                'deskripsi' => $validated['deskripsi'],
-                'lokasi' => $validated['lokasi'] ?? null,
-                'lokasi_id' => $validated['lokasi_id'] ?? null,
-                'kategori_id' => $validated['kategori_id'],
-                'tanggal_waktu' => $validated['tanggal_waktu'],
-                'gambar' => $validated['gambar'],
-                'user_id' => $validated['user_id'],
+                'judul'        => $validated['judul'],
+                'deskripsi'    => $validated['deskripsi'],
+                'lokasi'       => $validated['lokasi'] ?? ($validated['lokasi_id']
+                                    ? Lokasi::find($validated['lokasi_id'])?->nama_lokasi
+                                    : null),
+                'lokasi_id'    => $validated['lokasi_id'] ?? null,
+                'kategori_id'  => $validated['kategori_id'],
+                'tanggal_waktu'=> $validated['tanggal_waktu'],
+                'gambar'       => $validated['gambar'],
+                'user_id'      => $validated['user_id'],
             ]);
 
             foreach ($validated['tikets'] as $tiket) {
