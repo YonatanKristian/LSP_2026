@@ -4,6 +4,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LokasiController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +34,18 @@ Route::prefix('admin')->name('admin.events.')->middleware(['auth', 'verified'])-
     Route::get('/events/{event}/edit', [EventController::class, 'edit'])->name('edit');
     Route::put('/events/{event}', [EventController::class, 'update'])->name('update');
     Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('destroy');
+});
+
+// Lokasi routes (admin)
+Route::prefix('admin')->name('admin.lokasis.')->middleware(['auth', 'verified'])->group(function () {
+    Route::get('/lokasis', [LokasiController::class, 'index'])->name('index');
+    Route::get('/lokasis/create', [LokasiController::class, 'create'])->name('create');
+    Route::post('/lokasis', [LokasiController::class, 'store'])->name('store');
+    Route::delete('/lokasis/bulk-destroy', [LokasiController::class, 'bulkDestroy'])->name('bulk-destroy');
+    Route::get('/lokasis/{lokasi}', [LokasiController::class, 'show'])->name('show');
+    Route::get('/lokasis/{lokasi}/edit', [LokasiController::class, 'edit'])->name('edit');
+    Route::put('/lokasis/{lokasi}', [LokasiController::class, 'update'])->name('update');
+    Route::delete('/lokasis/{lokasi}', [LokasiController::class, 'destroy'])->name('destroy');
 });
 
 Route::middleware('auth')->group(function () {

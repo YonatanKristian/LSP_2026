@@ -6,6 +6,7 @@
     use App\Http\Requests\EventFormRequest;
     use Illuminate\Http\Request;
     use App\Models\Kategori;
+    use App\Models\Lokasi;
     use App\Models\Tiket;
     use Illuminate\Support\Facades\Storage;
 
@@ -15,7 +16,7 @@
        
         public function index(Request $request)
         {
-            $query = Event::with(['kategori', 'tikets']);
+            $query = Event::with(['kategori', 'tikets', 'lokasiRelation']);
 
             // Filter kategori
             if ($request->filled('kategori_id')) {
@@ -28,7 +29,11 @@
 
                 $query->where(function ($q) use ($search) {
                     $q->where('judul', 'like', "%{$search}%")
-                    ->orWhere('lokasi', 'like', "%{$search}%");
+                    ->orWhere('lokasi', 'like', "%{$search}%")
+                    ->orWhereHas('lokasiRelation', function ($qr) use ($search) {
+                        $qr->where('nama', 'like', "%{$search}%")
+                           ->orWhere('kota', 'like', "%{$search}%");
+                    });
                 });
             }
 
@@ -48,8 +53,9 @@
         public function create()
         {
             $kategoris = Kategori::all();
+            $lokasis = Lokasi::all();
 
-            return view('pages.admin.events.create', compact('kategoris'));
+            return view('pages.admin.events.create', compact('kategoris', 'lokasis'));
         }
 
         public function store(EventFormRequest $request)
@@ -69,7 +75,8 @@
             $event = Event::create([
                 'judul' => $validated['judul'],
                 'deskripsi' => $validated['deskripsi'],
-                'lokasi' => $validated['lokasi'],
+                'lokasi' => $validated['lokasi'] ?? null,
+                'lokasi_id' => $validated['lokasi_id'] ?? null,
                 'kategori_id' => $validated['kategori_id'],
                 'tanggal_waktu' => $validated['tanggal_waktu'],
                 'gambar' => $validated['gambar'],
@@ -90,12 +97,13 @@
             $event->load('tikets');
 
             $kategoris = Kategori::all();
+            $lokasis = Lokasi::all();
 
             $hasSales = $event->hasSales();
 
             return view(
                 'pages.admin.events.edit',
-                compact('event', 'kategoris', 'hasSales')
+                compact('event', 'kategoris', 'lokasis', 'hasSales')
             );
         }
 

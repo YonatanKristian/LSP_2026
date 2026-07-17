@@ -134,19 +134,27 @@
 
                     {{-- 3. Lokasi --}}
                     <div class="space-y-2">
-                        <label class="block" for="lokasi">
-                            <span class="text-sm font-medium text-gray-700">Lokasi</span>
+                        <label class="block" for="lokasi_id">
+                            <span class="text-sm font-medium text-gray-700">Lokasi / Venue</span>
                             <span class="text-error ml-0.5">*</span>
                         </label>
-                        <input
-                            type="text"
-                            name="lokasi"
-                            id="lokasi"
-                            value="{{ old('lokasi', $event->lokasi) }}"
-                            placeholder="Contoh: Jakarta Convention Center"
-                            class="input input-bordered w-full @error('lokasi') input-error @enderror"
+                        <select
+                            name="lokasi_id"
+                            id="lokasi_id"
+                            class="select select-bordered w-full @error('lokasi_id') select-error @enderror"
                             required>
-                        @error('lokasi')
+                            <option value="" disabled>-- Pilih Lokasi --</option>
+                            @if(!$event->lokasi_id && $event->lokasi)
+                                <option value="" selected>{{ $event->lokasi }}</option>
+                            @endif
+                            @foreach($lokasis as $lokasi)
+                                <option value="{{ $lokasi->id }}"
+                                    @selected(old('lokasi_id', $event->lokasi_id) == $lokasi->id)>
+                                    {{ $lokasi->nama }} ({{ $lokasi->kota }})
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('lokasi_id')
                             <p class="text-error text-xs mt-1">{{ $message }}</p>
                         @enderror
                     </div>

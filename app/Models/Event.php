@@ -21,6 +21,7 @@ class Event extends Model
         'gambar',
         'user_id',
         'kategori_id',
+        'lokasi_id',
     ];
 
     protected $casts = [
@@ -35,6 +36,16 @@ class Event extends Model
     public function kategori()
     {
         return $this->belongsTo(Kategori::class);
+    }
+
+    public function lokasiRelation()
+    {
+        return $this->belongsTo(Lokasi::class, 'lokasi_id');
+    }
+
+    public function getLokasiAttribute($value)
+    {
+        return $this->lokasiRelation ? $this->lokasiRelation->nama_lokasi : $value;
     }
 
     public function user()

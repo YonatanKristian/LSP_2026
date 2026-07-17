@@ -24,7 +24,8 @@ class EventFormRequest extends FormRequest
             // Event
             'judul' => 'required|string|max:255',
             'deskripsi' => 'required|string',
-            'lokasi' => 'required|string|max:255',
+            'lokasi' => 'required_without:lokasi_id|nullable|string|max:255',
+            'lokasi_id' => 'required_without:lokasi|nullable|exists:lokasis,id',
             'kategori_id' => 'required|exists:kategoris,id',
             'tanggal_waktu' => 'required|date|after:now',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
